@@ -1,0 +1,16 @@
+All pictures on the page (gates, garden, fire, bar, table, zinc bath, finishes): computer pictures made for this page with our own code and Blender 5.2.6 (Cycles). They are not the shop's work. No photographs, no outside textures or models.
+three.js r187 - MIT licence
+Lenis 1.3.32 - MIT licence
+Fonts: Big Shoulders Display (Patric King) and Barlow (Jeremy Tribby) - SIL Open Font License, via Google Fonts
+
+No longer used on the page, kept in img/ and m/:
+Gravel surface in m/gravel*: "Floor Pebbles 01" from Poly Haven, CC0 (https://polyhaven.com/a/floor_pebbles_01)
+Photos: free Unsplash License (https://unsplash.com/license). They are stand-ins, not the shop's own work.
+img/anvil.jpg  1133x1700  @elmartinbaron  https://unsplash.com/photos/W6vcyRfkCZs
+img/forge.jpg  1600x1067  @fabiankleiser  https://unsplash.com/photos/2mbXuLbudI8
+img/smith.jpg  1132x1700  @georgeiermann  https://unsplash.com/photos/2v0dFoQojkI
+img/gate-sea.jpg  1133x1700  @lailagebhard  https://unsplash.com/photos/PcdMVvTQ0zw
+img/gate-roses.jpg  1129x1700  @dtrinksrph  https://unsplash.com/photos/C2ajQf9pfWI
+img/gate-light.jpg  1133x1700  @snowmountainer  https://unsplash.com/photos/FWl3K8Vir4U
+img/gate-arch.jpg  746x1700  @bruceb_uk  https://unsplash.com/photos/s5frADBPUfs
+img/stair.jpg  1133x1700  @rex_filmer  https://unsplash.com/photos/XgevjXMAFlU
