@@ -1,0 +1,69 @@
+/* photo version, shared. --n = number of pictures less one; --bh = height of the panel at the bottom, 0px = words lie on the picture */
+.photo .pv{position:relative;overflow:clip;padding:0;margin:0;height:calc(100vh + var(--n)*64vh);height:calc(100svh + var(--n)*64svh);display:flex;flex-direction:column}
+/* 60px more than the screen: no gap when the phone hides its address bar; the margin keeps it in place at the last picture */
+.pw{position:sticky;top:0;flex:none;margin-bottom:-60px;height:calc(100vh - var(--bh,0px) + 60px);height:calc(100svh - var(--bh,0px) + 60px);overflow:clip;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.photo .skip{position:absolute;left:-999px}.photo .skip:focus{left:8px;top:8px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.ps{position:absolute;inset:0;overflow:hidden;visibility:hidden;isolation:isolate;background:var(--w,#999)}.ps.on{visibility:visible}
+.ps img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;color:transparent;-webkit-user-drag:none}
+.cut{pointer-events:none}
+/* words: place and size in cqw/cqh, the m ones for phones; --b counts from the visible lower edge */
+.pt{position:absolute;margin:0;color:var(--k,#fff);white-space:nowrap;left:var(--x,auto);right:var(--r,auto);top:var(--y,auto);bottom:calc(var(--b,auto) + 60px);font-size:var(--s)}.pt span{display:block}
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none}.fx .fxl{position:absolute;overflow:hidden;will-change:transform}.fx .fxh{position:absolute;inset:0;will-change:transform}
+.pb{position:sticky;bottom:0;z-index:5;margin-top:auto;height:var(--bh,0px)}
+.py>*{position:absolute;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}.py>.on{opacity:1;visibility:visible;transition:opacity .45s .3s}
+.pn{display:flex}.pn button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+/* the strip that leads to the other version */
+.ver{display:flex;align-items:center;gap:2px;height:44px;border-radius:0;padding:0 var(--vg,20px);background:var(--vb,#fff);color:var(--vk,#222);font-size:15px;line-height:1}
+/* many sites hide their nav links on phones; this strip must stay */
+.photo nav.ver a{display:inline-flex}.ver span{margin-right:auto}.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}.ver a:last-child{margin-right:-10px}.ver a[aria-current]{font-weight:var(--vw,600);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.ver a:hover{text-decoration:underline;text-underline-offset:7px}
+@media(max-aspect-ratio:1/1){.photo .pv{height:calc(100vh + var(--n)*70vh);height:calc(100svh + var(--n)*70svh)}.pt{left:var(--mx,auto);right:var(--mr,auto);top:var(--my,auto);bottom:calc(var(--mb,auto) + 60px);font-size:var(--ms)}}
+/* tablets held upright, and phones held sideways: the same words, smaller */
+@media(max-aspect-ratio:1/1) and (min-width:600px){.pt{font-size:calc(var(--ms)*.76)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.pt{font-size:calc(var(--s)*.68)}.ps:first-child .pt{top:max(var(--y),68px)}}
+/* picture 1 (.p1): the shop's name (.nm) stands behind the thing in front: photo, name, the cut-out {{C}}, and on top what the shop sells and where (.wh).
+   --by = the line the letters stand on, counted from the middle of the photo in photo heights, so it moves with the photo; --nh = height of the whole name in letter sizes; --ht = kept free at the top; --bl = where the font has its base line; --up = photo and words moved up;
+   --po = which part of the photo stays when the window is wide and low: .5 the middle, .2 more of the top, so that there is more wall for the name */
+.p1{--ih:max(100cqh,62.5cqw);--ht:80px;--up:0px;--po:.5;--ba:calc(50cqh + var(--by)*var(--ih) - var(--up) + (.5 - var(--po))*(var(--ih) - 100cqh));--fb:min(var(--s),(var(--ba) - var(--ht))/var(--nh))}
+.photo .p1>h1{position:static}.photo .pt.nm{z-index:0;line-height:.84;font-size:calc(var(--z,1)*var(--fb));top:calc(var(--ba) + (var(--dy,0) - var(--bl)*var(--z,1))*var(--fb));bottom:auto;left:var(--x,auto);right:var(--r,auto)}
+.photo .pt.wh{z-index:3;top:var(--wy,auto);bottom:var(--wb,auto);left:var(--x,auto);right:var(--r,auto);max-width:var(--ww,none);white-space:normal;text-wrap:balance;font-size:var(--ws);line-height:1.1;letter-spacing:-.015em}
+.wh small{display:block;margin-top:.45em;font-size:max(.5em,1.06rem);line-height:1.3;letter-spacing:0;font-weight:500}
+.p1 img{translate:0 calc(-1*var(--up));object-position:50% calc(var(--po)*100%)}.ps .cut img{z-index:2}
+/* the name is on the picture already, so the small one in the header waits for picture 2 */
+.photo header :is(.brand,.name,.name+small,.demo){transition:opacity .3s,visibility .3s}.photo:has(.pw>.p1.on) header :is(.brand,.name,.name+small,.demo){opacity:0;visibility:hidden}
+.pw>.p1 .nm{animation:rise 1.2s .15s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;translate:0 18%}}
+@media(max-aspect-ratio:1/1){.p1{--ih:max(100cqh,166.667cqw)}}
+@media(prefers-reduced-motion:reduce){.pw>.p1 .nm{animation:none}}
+
+/* ── Wrought Iron Shop 2000: photos */
+body{--vb:#fff;--vk:var(--ink);--vg:var(--pad)}
+.photo header{position:absolute;inset:44px 0 auto;background:none;color:var(--hk)}.photo:not(:has(.p1.on)) header::before{display:none}.photo header small{color:inherit}
+.pt{font-family:"Big Shoulders Display","Arial Narrow",Arial,sans-serif;font-weight:900;letter-spacing:-.012em;line-height:.8}.ps .pt{z-index:1}
+.pt.s{left:3.2cqw;bottom:calc(6cqh + 60px);width:min(27em,40cqw);white-space:normal;font:500 clamp(1.15rem,1.6cqw,1.75rem)/1.36 Barlow,Arial,sans-serif;letter-spacing:0;text-wrap:balance}
+.lo::after,.p1::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(transparent 52%,rgba(20,16,14,.82))}
+.p1::after{z-index:2}.lo:nth-child(4)::after{background:linear-gradient(rgba(168,238,60,.55) 10%,transparent 50%),linear-gradient(transparent 55%,rgba(160,235,50,.92) 82%)}.lo:nth-child(5)::after{background:linear-gradient(transparent 60%,rgba(216,219,212,.94) 86%)}
+.lo:nth-child(3)::after{background:linear-gradient(rgba(40,14,4,.5),rgba(40,14,4,.18) 48%,rgba(30,10,4,.86))}.lo:nth-child(6)::after{background:linear-gradient(rgba(38,20,14,.68) 12%,rgba(38,20,14,.42) 38%,transparent 56%,rgba(30,18,12,.86) 92%)}
+/* the buttons are rings on a handrail; the one in use is filled with hot iron */
+.rail{position:absolute;right:3cqw;right:3vw;bottom:5.4svh;align-items:center;padding:0 16px;height:60px}
+.rail::before,.rail::after{content:"";position:absolute;left:0;right:0;height:7px;border-radius:4px;background:linear-gradient(#5b6063,#1B1D1F 55%,#0b0c0d);box-shadow:0 1px 0 rgba(255,255,255,.35)}.rail::before{top:4px}.rail::after{bottom:4px}
+.photo .rail button{position:relative;width:58px;height:60px;min-height:44px;display:grid;place-items:center;background:none;pointer-events:auto}
+.rail button::before{content:"";width:40px;height:40px;border-radius:50%;box-sizing:border-box;border:6px solid #1B1D1F;box-shadow:0 0 0 1px rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.28);background:radial-gradient(circle,rgba(255,240,190,0) 0,rgba(210,72,28,0) 100%);transition:background-color .4s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.rail button::after{content:"";position:absolute;inset:0;border-radius:50%;width:24px;height:24px;margin:auto;background:radial-gradient(circle at 42% 38%,#FFE9A8,#FF9A2E 38%,#D2481C 78%);opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.rail [aria-pressed=true]::after{opacity:1;transform:none}
+/* galvanised on the dark pictures, black on the two pale ones */
+.pv:not([data-i="3"],[data-i="4"]) .rail::before,.pv:not([data-i="3"],[data-i="4"]) .rail::after{background:linear-gradient(#fbfaf7,#bdb9b2 55%,#7d7973);box-shadow:0 2px 5px rgba(0,0,0,.5)}.pv:not([data-i="3"],[data-i="4"]) .rail button::before{border-color:#d6d2cb;box-shadow:0 0 0 1px rgba(20,16,14,.5),0 3px 6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(20,16,14,.4)}
+@media(hover:hover){.rail button:not([aria-pressed=true]):hover::after{opacity:.55;transform:scale(.7)}}
+.photo .coat{height:auto}.coat img,#gate{display:block;width:100%}.photo .yours{height:auto;background:linear-gradient(#F4F5F4,#E6E9E8 89%,#C3C9C7 89%,#D3D8D6)}.coat img{height:min(62vh,48vw);object-fit:cover}
+@media(max-aspect-ratio:1/1){
+  .pt.s{left:5cqw;right:5cqw;width:auto;bottom:calc(98px + 60px);font-size:1.18rem}
+  .lo:nth-child(4)::after{background:linear-gradient(rgba(168,238,60,.55) 14%,transparent 48%),linear-gradient(transparent 55%,rgba(160,235,50,.9) 74%)}.lo:nth-child(5)::after{background:linear-gradient(transparent 54%,rgba(205,207,197,.95) 73%)}
+  .rail{left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));justify-content:space-between;padding:0 4px}.photo .rail button{width:52px}
+  .coat img{height:74vw}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.rail{bottom:12px}.pt.s{bottom:78px;font-size:1.08rem}.ps .pt:not(.s,.nm,.wh){top:96px;font-size:min(calc(var(--s)*.56),50cqh)}}
+/* picture 1: the name behind the gate, sized with the photo so that it keeps between the pillars */
+.p1{--iw:calc(var(--ih)*1.6);--bl:.805;--by:.2;--s:calc(var(--iw)*.156);--nh:2.58;--ht:66px}.photo .p1 .nm{letter-spacing:-.005em}
+.n1{--x:calc(50cqw - 1.81*var(--fb) - .006*var(--iw));--dy:-1.775}.n2{--x:calc(50cqw - 1.81*var(--fb) - .03*var(--fb) - .006*var(--iw));--z:2.098}
+.wh{--x:3.2cqw;--wb:calc(60px + 5.4cqh);--ww:46cqw;--ws:clamp(2.2rem,3.9cqw,4.6rem);color:#fff;line-height:.95}.wh small{font:500 max(.4em,1.1rem)/1.3 Barlow,Arial,sans-serif}
+.photo .wh{letter-spacing:0}
+@media(max-aspect-ratio:1/1){.p1{--iw:calc(var(--ih)*.6);--by:.12;--s:calc(var(--iw)*.168)}.wh{--x:5cqw;--wb:192px;--ww:90cqw;--ws:min(10.6cqw,4.4rem)}.wh small{font-size:1.06rem}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.wh{--wb:116px;--ws:1.9rem}}

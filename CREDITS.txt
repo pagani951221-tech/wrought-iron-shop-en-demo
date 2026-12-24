@@ -14,3 +14,14 @@ img/gate-roses.jpg  1129x1700  @dtrinksrph  https://unsplash.com/photos/C2ajQf9p
 img/gate-light.jpg  1133x1700  @snowmountainer  https://unsplash.com/photos/FWl3K8Vir4U
 img/gate-arch.jpg  746x1700  @bruceb_uk  https://unsplash.com/photos/s5frADBPUfs
 img/stair.jpg  1133x1700  @rex_filmer  https://unsplash.com/photos/XgevjXMAFlU
+
+Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-25
+scrolls / https://unsplash.com/photos/rzWJmyJpt_8
+mist    / https://unsplash.com/photos/PcdMVvTQ0zw
+hot     / https://unsplash.com/photos/BINLgyrG_fI
+close   / https://unsplash.com/photos/vR554Arwtz4
+pattern / https://unsplash.com/photos/2QYHCVfzdf4
+twist   / https://unsplash.com/photos/b7n_9jFsFpY
+rail    / https://unsplash.com/photos/ziT_hGi67Sk
+brick   / https://unsplash.com/photos/r5Cez1MGMVE
+They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words. No AI-generated images.
