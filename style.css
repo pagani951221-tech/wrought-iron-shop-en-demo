@@ -66,6 +66,7 @@ nav .go:hover,button:hover{background:#256059}
 .caps h1{justify-self:start}
 .caps p{font-size:20px;font-weight:500}
 .caps>li:not(.c0)>div{bottom:max(5.2vh,38px)}
+@media (min-aspect-ratio:95/100){.caps .c5 p{max-width:15em;text-wrap:balance}}/* clear of the gate's corner while it swings */
 button{font:500 1.1rem Barlow,Arial,sans-serif;border:0;min-height:50px;padding:0 26px;cursor:pointer;pointer-events:auto;border-radius:0}
 
 /* list of work */
@@ -120,7 +121,7 @@ footer a{display:inline-block;padding:4px 0}
   .caps>li>div,.caps .c0>div{grid-template-columns:1fr;gap:12px;bottom:max(3vh,20px)}
   .caps>li:not(.c0)>div{bottom:max(3vh,20px)}
   .caps h2{padding-bottom:.16em}
-  .caps h1{width:auto;white-space:normal;font-size:min(11.5vw,7.4vh);line-height:.9;margin:0}
+  .caps h1{width:auto;white-space:normal;font-size:min(11.5vw,7.4vh);line-height:1.04;margin:0}
   .caps h2{font-size:min(23vw,14vh)}
   .caps button{justify-self:start}
   .caps p{font-size:18px}
